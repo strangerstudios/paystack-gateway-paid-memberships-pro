@@ -25,6 +25,25 @@ function pmpro_paystack_load_textdomain() {
 add_action( 'init', 'pmpro_paystack_load_textdomain' );
 
 /**
+ * Add a link to the plugin action links.
+ *
+ * @since TBD
+ *
+ * @param array $links The existing plugin action links.
+ * @return array The updated plugin action links.
+ */
+function pmpro_paystack_plugin_action_links( $links ) {
+	if ( current_user_can( 'manage_options' ) ) {
+		$new_links = array(
+			'<a href="' . esc_url( admin_url( 'admin.php?page=pmpro-paymentsettings&edit_gateway=paystack' ) ) . '">' . esc_html__( 'Configure Paystack', 'paystack-gateway-paid-memberships-pro' ) . '</a>',
+		);
+		$links = array_merge( $new_links, $links );
+	}
+	return $links;
+}
+add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'pmpro_paystack_plugin_action_links' );
+
+/**
  * This is for Set Expiration Date. Do we even need it?
  * /// Look at this one.
  */
